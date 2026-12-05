@@ -199,7 +199,7 @@ subdomain requires no cert work — just an `HTTPRoute`.
 | `immich.erikak.no` | Immich | `immich` |
 | `n8n.erikak.no` | n8n | `n8n` |
 | `grafana.erikak.no` | Grafana | `monitoring` |
-| `jellyfin` / `sonarr` / `radarr` / `prowlarr` / `qbittorrent` `.erikak.no` | media stack | `media` |
+| `jellyfin` / `seerr` / `sonarr` / `radarr` / `prowlarr` / `qbittorrent` `.erikak.no` | media stack | `media` |
 | `homelab.playit.plus` | Immich (via playit L4 tunnel) | `immich` |
 
 ### The three non-HTTP exposure paths
@@ -333,7 +333,7 @@ also why sealed-secrets is step 1 of the bootstrap.
 | `klokkprojects` | Drive Electric docs site | `ghcr.io/…/klokkprojects:main` | – | `klokkprojects.erikak.no` |
 | `immich` | self-hosted photos (Helm chart 0.10.3, vendored) | upstream | yes | HTTPRoute + playit/Caddy |
 | `n8n` | workflow automation | `n8nio/n8n:latest` | yes | `n8n.erikak.no` |
-| `media` | Jellyfin, Sonarr, Radarr, Prowlarr, qBittorrent | linuxserver.io | – | 5 HTTPRoutes |
+| `media` | Jellyfin, Seerr, Sonarr, Radarr, Prowlarr, qBittorrent | linuxserver.io (Seerr: `ghcr.io/seerr-team/seerr`, runs as 1000) | – | 6 HTTPRoutes |
 | `monitoring` | kube-prometheus-stack | upstream | – | `grafana.erikak.no` |
 | `loki` | logs (Loki + Alloy) | upstream | – | internal |
 | `cloudnative-pg` | Postgres operator | upstream | – | internal |

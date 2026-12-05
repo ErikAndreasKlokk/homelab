@@ -97,3 +97,23 @@ spec:
       backendRefs:
         - name: jellyfin
           port: 8096
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: seerr
+  namespace: media
+spec:
+  parentRefs:
+    - name: external
+      namespace: gateway
+  hostnames:
+    - "seerr.erikak.no"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: seerr
+          port: 5055
